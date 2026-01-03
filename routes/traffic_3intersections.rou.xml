@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+Traffic Demand for 3-Intersection Corridor Network
+Random turning: vehicles have equal probability of going straight, left, or right at each intersection
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle Types -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.5" length="12.0" minGap="3.0" maxSpeed="13.89" guiShape="bus"/>
+
+    <!-- ============================================= -->
+    <!-- ROUTES FROM WEST (W) -->
+    <!-- ============================================= -->
+    
+    <!-- W -> Exit at C1 -->
+    <route id="W_N1" edges="W_C1 C1_N1"/>
+    <route id="W_S1" edges="W_C1 C1_S1"/>
+    
+    <!-- W -> Exit at C2 -->
+    <route id="W_N2" edges="W_C1 C1_C2 C2_N2"/>
+    <route id="W_S2" edges="W_C1 C1_C2 C2_S2"/>
+    
+    <!-- W -> Exit at C3 or East -->
+    <route id="W_N3" edges="W_C1 C1_C2 C2_C3 C3_N3"/>
+    <route id="W_S3" edges="W_C1 C1_C2 C2_C3 C3_S3"/>
+    <route id="W_E" edges="W_C1 C1_C2 C2_C3 C3_E"/>
+
+    <!-- ============================================= -->
+    <!-- ROUTES FROM EAST (E) -->
+    <!-- ============================================= -->
+    
+    <!-- E -> Exit at C3 -->
+    <route id="E_N3" edges="E_C3 C3_N3"/>
+    <route id="E_S3" edges="E_C3 C3_S3"/>
+    
+    <!-- E -> Exit at C2 -->
+    <route id="E_N2" edges="E_C3 C3_C2 C2_N2"/>
+    <route id="E_S2" edges="E_C3 C3_C2 C2_S2"/>
+    
+    <!-- E -> Exit at C1 or West -->
+    <route id="E_N1" edges="E_C3 C3_C2 C2_C1 C1_N1"/>
+    <route id="E_S1" edges="E_C3 C3_C2 C2_C1 C1_S1"/>
+    <route id="E_W" edges="E_C3 C3_C2 C2_C1 C1_W"/>
+
+    <!-- ============================================= -->
+    <!-- ROUTES FROM NORTH APPROACHES -->
+    <!-- ============================================= -->
+    
+    <!-- N1 routes -->
+    <route id="N1_S1" edges="N1_C1 C1_S1"/>
+    <route id="N1_W" edges="N1_C1 C1_W"/>
+    <route id="N1_C2" edges="N1_C1 C1_C2 C2_N2"/>
+    <route id="N1_S2" edges="N1_C1 C1_C2 C2_S2"/>
+    <route id="N1_E" edges="N1_C1 C1_C2 C2_C3 C3_E"/>
+    
+    <!-- N2 routes -->
+    <route id="N2_S2" edges="N2_C2 C2_S2"/>
+    <route id="N2_W" edges="N2_C2 C2_C1 C1_W"/>
+    <route id="N2_E" edges="N2_C2 C2_C3 C3_E"/>
+    <route id="N2_S1" edges="N2_C2 C2_C1 C1_S1"/>
+    <route id="N2_S3" edges="N2_C2 C2_C3 C3_S3"/>
+    
+    <!-- N3 routes -->
+    <route id="N3_S3" edges="N3_C3 C3_S3"/>
+    <route id="N3_E" edges="N3_C3 C3_E"/>
+    <route id="N3_C2" edges="N3_C3 C3_C2 C2_S2"/>
+    <route id="N3_W" edges="N3_C3 C3_C2 C2_C1 C1_W"/>
+
+    <!-- ============================================= -->
+    <!-- ROUTES FROM SOUTH APPROACHES -->
+    <!-- ============================================= -->
+    
+    <!-- S1 routes -->
+    <route id="S1_N1" edges="S1_C1 C1_N1"/>
+    <route id="S1_W" edges="S1_C1 C1_W"/>
+    <route id="S1_C2" edges="S1_C1 C1_C2 C2_S2"/>
+    <route id="S1_N2" edges="S1_C1 C1_C2 C2_N2"/>
+    <route id="S1_E" edges="S1_C1 C1_C2 C2_C3 C3_E"/>
+    
+    <!-- S2 routes -->
+    <route id="S2_N2" edges="S2_C2 C2_N2"/>
+    <route id="S2_W" edges="S2_C2 C2_C1 C1_W"/>
+    <route id="S2_E" edges="S2_C2 C2_C3 C3_E"/>
+    <route id="S2_N1" edges="S2_C2 C2_C1 C1_N1"/>
+    <route id="S2_N3" edges="S2_C2 C2_C3 C3_N3"/>
+    
+    <!-- S3 routes -->
+    <route id="S3_N3" edges="S3_C3 C3_N3"/>
+    <route id="S3_E" edges="S3_C3 C3_E"/>
+    <route id="S3_C2" edges="S3_C3 C3_C2 C2_N2"/>
+    <route id="S3_W" edges="S3_C3 C3_C2 C2_C1 C1_W"/>
+
+    <!-- ============================================= -->
+    <!-- TRAFFIC FLOWS - Period 1: 0-900s (Low Traffic) -->
+    <!-- Equal probability for each destination -->
+    <!-- ============================================= -->
+    
+    <!-- From West - equal split to all destinations -->
+    <flow id="W_N1_1" type="car" route="W_N1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_S1_1" type="car" route="W_S1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_N2_1" type="car" route="W_N2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_S2_1" type="car" route="W_S2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_N3_1" type="car" route="W_N3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_S3_1" type="car" route="W_S3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="W_E_1" type="car" route="W_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From East - equal split to all destinations -->
+    <flow id="E_N3_1" type="car" route="E_N3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_S3_1" type="car" route="E_S3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_N2_1" type="car" route="E_N2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_S2_1" type="car" route="E_S2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_N1_1" type="car" route="E_N1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_S1_1" type="car" route="E_S1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="E_W_1" type="car" route="E_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From N1 -->
+    <flow id="N1_S1_1" type="car" route="N1_S1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N1_W_1" type="car" route="N1_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N1_C2_1" type="car" route="N1_C2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N1_S2_1" type="car" route="N1_S2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N1_E_1" type="car" route="N1_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From S1 -->
+    <flow id="S1_N1_1" type="car" route="S1_N1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S1_W_1" type="car" route="S1_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S1_C2_1" type="car" route="S1_C2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S1_N2_1" type="car" route="S1_N2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S1_E_1" type="car" route="S1_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From N2 -->
+    <flow id="N2_S2_1" type="car" route="N2_S2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N2_W_1" type="car" route="N2_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N2_E_1" type="car" route="N2_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N2_S1_1" type="car" route="N2_S1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N2_S3_1" type="car" route="N2_S3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From S2 -->
+    <flow id="S2_N2_1" type="car" route="S2_N2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S2_W_1" type="car" route="S2_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S2_E_1" type="car" route="S2_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S2_N1_1" type="car" route="S2_N1" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S2_N3_1" type="car" route="S2_N3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From N3 -->
+    <flow id="N3_S3_1" type="car" route="N3_S3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N3_E_1" type="car" route="N3_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N3_C2_1" type="car" route="N3_C2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="N3_W_1" type="car" route="N3_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- From S3 -->
+    <flow id="S3_N3_1" type="car" route="S3_N3" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S3_E_1" type="car" route="S3_E" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S3_C2_1" type="car" route="S3_C2" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+    <flow id="S3_W_1" type="car" route="S3_W" begin="0" end="900" probability="0.02" departLane="best" departSpeed="max"/>
+
+    <!-- ============================================= -->
+    <!-- TRAFFIC FLOWS - Period 2: 900-1800s (Medium Traffic) -->
+    <!-- ============================================= -->
+    
+    <!-- From West -->
+    <flow id="W_N1_2" type="car" route="W_N1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_S1_2" type="car" route="W_S1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_N2_2" type="car" route="W_N2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_S2_2" type="car" route="W_S2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_N3_2" type="car" route="W_N3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_S3_2" type="car" route="W_S3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="W_E_2" type="car" route="W_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From East -->
+    <flow id="E_N3_2" type="car" route="E_N3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_S3_2" type="car" route="E_S3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_N2_2" type="car" route="E_N2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_S2_2" type="car" route="E_S2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_N1_2" type="car" route="E_N1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_S1_2" type="car" route="E_S1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="E_W_2" type="car" route="E_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From N1 -->
+    <flow id="N1_S1_2" type="car" route="N1_S1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N1_W_2" type="car" route="N1_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N1_C2_2" type="car" route="N1_C2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N1_S2_2" type="car" route="N1_S2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N1_E_2" type="car" route="N1_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From S1 -->
+    <flow id="S1_N1_2" type="car" route="S1_N1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S1_W_2" type="car" route="S1_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S1_C2_2" type="car" route="S1_C2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S1_N2_2" type="car" route="S1_N2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S1_E_2" type="car" route="S1_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From N2 -->
+    <flow id="N2_S2_2" type="car" route="N2_S2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N2_W_2" type="car" route="N2_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N2_E_2" type="car" route="N2_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N2_S1_2" type="car" route="N2_S1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N2_S3_2" type="car" route="N2_S3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From S2 -->
+    <flow id="S2_N2_2" type="car" route="S2_N2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S2_W_2" type="car" route="S2_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S2_E_2" type="car" route="S2_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S2_N1_2" type="car" route="S2_N1" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S2_N3_2" type="car" route="S2_N3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From N3 -->
+    <flow id="N3_S3_2" type="car" route="N3_S3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N3_E_2" type="car" route="N3_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N3_C2_2" type="car" route="N3_C2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="N3_W_2" type="car" route="N3_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- From S3 -->
+    <flow id="S3_N3_2" type="car" route="S3_N3" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S3_E_2" type="car" route="S3_E" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S3_C2_2" type="car" route="S3_C2" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+    <flow id="S3_W_2" type="car" route="S3_W" begin="900" end="1800" probability="0.03" departLane="best" departSpeed="max"/>
+
+    <!-- ============================================= -->
+    <!-- TRAFFIC FLOWS - Period 3: 1800-2700s (Peak Traffic) -->
+    <!-- ============================================= -->
+    
+    <!-- From West -->
+    <flow id="W_N1_3" type="car" route="W_N1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_S1_3" type="car" route="W_S1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_N2_3" type="car" route="W_N2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_S2_3" type="car" route="W_S2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_N3_3" type="car" route="W_N3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_S3_3" type="car" route="W_S3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="W_E_3" type="car" route="W_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From East -->
+    <flow id="E_N3_3" type="car" route="E_N3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_S3_3" type="car" route="E_S3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_N2_3" type="car" route="E_N2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_S2_3" type="car" route="E_S2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_N1_3" type="car" route="E_N1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_S1_3" type="car" route="E_S1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="E_W_3" type="car" route="E_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From N1 -->
+    <flow id="N1_S1_3" type="car" route="N1_S1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N1_W_3" type="car" route="N1_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N1_C2_3" type="car" route="N1_C2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N1_S2_3" type="car" route="N1_S2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N1_E_3" type="car" route="N1_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From S1 -->
+    <flow id="S1_N1_3" type="car" route="S1_N1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S1_W_3" type="car" route="S1_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S1_C2_3" type="car" route="S1_C2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S1_N2_3" type="car" route="S1_N2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S1_E_3" type="car" route="S1_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From N2 -->
+    <flow id="N2_S2_3" type="car" route="N2_S2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N2_W_3" type="car" route="N2_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N2_E_3" type="car" route="N2_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N2_S1_3" type="car" route="N2_S1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N2_S3_3" type="car" route="N2_S3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From S2 -->
+    <flow id="S2_N2_3" type="car" route="S2_N2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S2_W_3" type="car" route="S2_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S2_E_3" type="car" route="S2_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S2_N1_3" type="car" route="S2_N1" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S2_N3_3" type="car" route="S2_N3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From N3 -->
+    <flow id="N3_S3_3" type="car" route="N3_S3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N3_E_3" type="car" route="N3_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N3_C2_3" type="car" route="N3_C2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="N3_W_3" type="car" route="N3_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    
+    <!-- From S3 -->
+    <flow id="S3_N3_3" type="car" route="S3_N3" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S3_E_3" type="car" route="S3_E" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S3_C2_3" type="car" route="S3_C2" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+    <flow id="S3_W_3" type="car" route="S3_W" begin="1800" end="2700" probability="0.04" departLane="best" departSpeed="max"/>
+
+    <!-- ============================================= -->
+    <!-- TRAFFIC FLOWS - Period 4: 2700-3600s (Decreasing) -->
+    <!-- ============================================= -->
+    
+    <!-- From West -->
+    <flow id="W_N1_4" type="car" route="W_N1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_S1_4" type="car" route="W_S1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_N2_4" type="car" route="W_N2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_S2_4" type="car" route="W_S2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_N3_4" type="car" route="W_N3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_S3_4" type="car" route="W_S3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="W_E_4" type="car" route="W_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From East -->
+    <flow id="E_N3_4" type="car" route="E_N3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_S3_4" type="car" route="E_S3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_N2_4" type="car" route="E_N2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_S2_4" type="car" route="E_S2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_N1_4" type="car" route="E_N1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_S1_4" type="car" route="E_S1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="E_W_4" type="car" route="E_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From N1 -->
+    <flow id="N1_S1_4" type="car" route="N1_S1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N1_W_4" type="car" route="N1_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N1_C2_4" type="car" route="N1_C2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N1_S2_4" type="car" route="N1_S2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N1_E_4" type="car" route="N1_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From S1 -->
+    <flow id="S1_N1_4" type="car" route="S1_N1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S1_W_4" type="car" route="S1_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S1_C2_4" type="car" route="S1_C2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S1_N2_4" type="car" route="S1_N2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S1_E_4" type="car" route="S1_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From N2 -->
+    <flow id="N2_S2_4" type="car" route="N2_S2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N2_W_4" type="car" route="N2_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N2_E_4" type="car" route="N2_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N2_S1_4" type="car" route="N2_S1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N2_S3_4" type="car" route="N2_S3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From S2 -->
+    <flow id="S2_N2_4" type="car" route="S2_N2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S2_W_4" type="car" route="S2_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S2_E_4" type="car" route="S2_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S2_N1_4" type="car" route="S2_N1" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S2_N3_4" type="car" route="S2_N3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From N3 -->
+    <flow id="N3_S3_4" type="car" route="N3_S3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N3_E_4" type="car" route="N3_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N3_C2_4" type="car" route="N3_C2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="N3_W_4" type="car" route="N3_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    
+    <!-- From S3 -->
+    <flow id="S3_N3_4" type="car" route="S3_N3" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S3_E_4" type="car" route="S3_E" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S3_C2_4" type="car" route="S3_C2" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+    <flow id="S3_W_4" type="car" route="S3_W" begin="2700" end="3600" probability="0.025" departLane="best" departSpeed="max"/>
+
+</routes>

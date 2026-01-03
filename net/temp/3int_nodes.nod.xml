@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Node definitions for 3-intersection corridor -->
+<nodes>
+    <!-- External nodes -->
+    <node id="W" x="0" y="200" type="priority"/>
+    <node id="E" x="1000" y="200" type="priority"/>
+    
+    <!-- Intersection C1 -->
+    <node id="C1" x="200" y="200" type="traffic_light"/>
+    <node id="N1" x="200" y="400" type="priority"/>
+    <node id="S1" x="200" y="0" type="priority"/>
+    
+    <!-- Intersection C2 -->
+    <node id="C2" x="500" y="200" type="traffic_light"/>
+    <node id="N2" x="500" y="400" type="priority"/>
+    <node id="S2" x="500" y="0" type="priority"/>
+    
+    <!-- Intersection C3 -->
+    <node id="C3" x="800" y="200" type="traffic_light"/>
+    <node id="N3" x="800" y="400" type="priority"/>
+    <node id="S3" x="800" y="0" type="priority"/>
+</nodes>

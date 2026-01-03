@@ -1,0 +1,95 @@
+================================================================================
+Traffic Signal Control Evaluation
+================================================================================
+Multi-intersection: True
+Episodes per controller: 1
+Network file: net/intersection.net.xml
+Route file: routes/traffic.rou.xml
+Config file: None
+================================================================================
+
+Initializing SUMO environment...
+Controlling 3 traffic lights: ['C1', 'C2', 'C3']
+State size: 117 (per TLS: {'C1': 39, 'C2': 39, 'C3': 39})
+Action size: 8 (2^3)
+Multi-TLS environment with 3 traffic lights
+
+================================================================================
+Evaluating RL-DQN Agent
+================================================================================
+Loading model from: Kaggle/run_01_baseline/models/dueling_dqn_20251211_162949_ep500.pth
+Using device: mps
+Model loaded from Kaggle/run_01_baseline/models/dueling_dqn_20251211_162949_ep500.pth
+  Episodes: 500, Steps: 234989, Epsilon: 0.0816
+Starting SUMO with command: sumo -c config/3intersections.sumocfg --no-step-log true --waiting-time-memory 1000 --time-to-teleport -1 --seed 42 --quit-on-end true --no-warnings
+ Retrying in 1 seconds
+
+============================================================
+RL-DQN Agent Results
+============================================================
+Episodes: 1
+Average Reward: -10231235.50 ± 0.00
+Average Waiting Time: 214763.00 ± 0.00 s
+Average Queue Length: 544.00 ± 0.00 vehicles
+Average Throughput: 553 ± 0 vehicles
+============================================================
+
+================================================================================
+Evaluating Fixed-Time Controller
+================================================================================
+Fixed-Time Controller initialized:
+  Phase durations: [30, 15, 30, 15]
+  Cycle time: 110s
+Starting SUMO with command: sumo -c config/3intersections.sumocfg --no-step-log true --waiting-time-memory 1000 --time-to-teleport -1 --seed 42 --quit-on-end true --no-warnings
+ Retrying in 1 seconds
+
+============================================================
+Fixed-Time Controller Results
+============================================================
+Episodes: 1
+Average Reward: -34682564.50 ± 0.00
+Average Waiting Time: 660034.00 ± 0.00 s
+Average Queue Length: 589.00 ± 0.00 vehicles
+Average Throughput: 429 ± 0 vehicles
+============================================================
+
+================================================================================
+Evaluating Actuated Controller
+================================================================================
+Actuated Controller initialized:
+  Min green: 5s, Max green: 60s
+  Extension time: 3s
+  Gap threshold: 3.0s
+Starting SUMO with command: sumo -c config/3intersections.sumocfg --no-step-log true --waiting-time-memory 1000 --time-to-teleport -1 --seed 42 --quit-on-end true --no-warnings
+ Retrying in 1 seconds
+
+============================================================
+Actuated Controller Results
+============================================================
+Episodes: 1
+Average Reward: -30903413.00 ± 0.00
+Average Waiting Time: 618820.00 ± 0.00 s
+Average Queue Length: 750.00 ± 0.00 vehicles
+Average Throughput: 544 ± 0 vehicles
+============================================================
+
+================================================================================
+COMPARISON SUMMARY
+================================================================================
+Metric                    Fixed-Time      Actuated        RL-DQN         
+--------------------------------------------------------------------------------
+Waiting Time (s)           660034.00      618820.00      214763.00
+Queue Length (veh)            589.00         750.00         544.00
+Throughput (veh/h)               429            544            553
+--------------------------------------------------------------------------------
+
+RL-DQN Improvements vs Fixed-Time:
+  Waiting Time: +67.5%
+  Queue Length: +7.6%
+  Throughput: +28.9%
+================================================================================
+
+
+Results saved to: results/evaluation_results.json
+
+✓ Evaluation completed!

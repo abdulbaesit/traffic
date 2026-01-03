@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Traffic demand configuration with varying flow rates -->
+<!-- Simulates realistic urban traffic patterns based on BeST scenario characteristics -->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle Types -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.5" length="12.0" minGap="3.0" maxSpeed="13.89" guiShape="bus"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.5" length="7.5" minGap="3.0" maxSpeed="11.11" guiShape="truck"/>
+
+    <!-- Route Definitions: All possible paths through intersection -->
+    
+    <!-- North to South (straight) -->
+    <route id="route_n_s" edges="north_in south_out"/>
+    <!-- North to East (right turn) -->
+    <route id="route_n_e" edges="north_in east_out"/>
+    <!-- North to West (left turn) -->
+    <route id="route_n_w" edges="north_in west_out"/>
+    
+    <!-- South to North (straight) -->
+    <route id="route_s_n" edges="south_in north_out"/>
+    <!-- South to West (right turn) -->
+    <route id="route_s_w" edges="south_in west_out"/>
+    <!-- South to East (left turn) -->
+    <route id="route_s_e" edges="south_in east_out"/>
+    
+    <!-- East to West (straight) -->
+    <route id="route_e_w" edges="east_in west_out"/>
+    <!-- East to South (right turn) -->
+    <route id="route_e_s" edges="east_in south_out"/>
+    <!-- East to North (left turn) -->
+    <route id="route_e_n" edges="east_in north_out"/>
+    
+    <!-- West to East (straight) -->
+    <route id="route_w_e" edges="west_in east_out"/>
+    <!-- West to North (right turn) -->
+    <route id="route_w_n" edges="west_in north_out"/>
+    <!-- West to South (left turn) -->
+    <route id="route_w_s" edges="west_in south_out"/>
+
+    <!-- Traffic Flows: Time-varying demand (3600 seconds = 1 hour episode) -->
+    
+    <!-- Period 1: 0-900s (Low traffic) - 0.2 veh/s/direction -->
+    <!-- North origin -->
+    <flow id="flow_n_s_1" type="car" route="route_n_s" begin="0" end="900" probability="0.12" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_e_1" type="car" route="route_n_e" begin="0" end="900" probability="0.05" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_w_1" type="car" route="route_n_w" begin="0" end="900" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- South origin -->
+    <flow id="flow_s_n_1" type="car" route="route_s_n" begin="0" end="900" probability="0.12" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_w_1" type="car" route="route_s_w" begin="0" end="900" probability="0.05" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_e_1" type="car" route="route_s_e" begin="0" end="900" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- East origin -->
+    <flow id="flow_e_w_1" type="car" route="route_e_w" begin="0" end="900" probability="0.12" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_s_1" type="car" route="route_e_s" begin="0" end="900" probability="0.05" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_n_1" type="car" route="route_e_n" begin="0" end="900" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- West origin -->
+    <flow id="flow_w_e_1" type="car" route="route_w_e" begin="0" end="900" probability="0.12" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_n_1" type="car" route="route_w_n" begin="0" end="900" probability="0.05" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_s_1" type="car" route="route_w_s" begin="0" end="900" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- Period 2: 900-1800s (Medium traffic) - 0.35 veh/s/direction -->
+    <!-- North origin -->
+    <flow id="flow_n_s_2" type="car" route="route_n_s" begin="900" end="1800" probability="0.20" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_e_2" type="car" route="route_n_e" begin="900" end="1800" probability="0.10" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_w_2" type="car" route="route_n_w" begin="900" end="1800" probability="0.05" departLane="best" departSpeed="max"/>
+    
+    <!-- South origin -->
+    <flow id="flow_s_n_2" type="car" route="route_s_n" begin="900" end="1800" probability="0.20" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_w_2" type="car" route="route_s_w" begin="900" end="1800" probability="0.10" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_e_2" type="car" route="route_s_e" begin="900" end="1800" probability="0.05" departLane="best" departSpeed="max"/>
+    
+    <!-- East origin -->
+    <flow id="flow_e_w_2" type="car" route="route_e_w" begin="900" end="1800" probability="0.20" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_s_2" type="car" route="route_e_s" begin="900" end="1800" probability="0.10" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_n_2" type="car" route="route_e_n" begin="900" end="1800" probability="0.05" departLane="best" departSpeed="max"/>
+    
+    <!-- West origin -->
+    <flow id="flow_w_e_2" type="car" route="route_w_e" begin="900" end="1800" probability="0.20" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_n_2" type="car" route="route_w_n" begin="900" end="1800" probability="0.10" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_s_2" type="car" route="route_w_s" begin="900" end="1800" probability="0.05" departLane="best" departSpeed="max"/>
+    
+    <!-- Period 3: 1800-2700s (Peak traffic) - 0.5 veh/s/direction -->
+    <!-- North origin -->
+    <flow id="flow_n_s_3" type="car" route="route_n_s" begin="1800" end="2700" probability="0.30" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_e_3" type="car" route="route_n_e" begin="1800" end="2700" probability="0.13" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_w_3" type="car" route="route_n_w" begin="1800" end="2700" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="bus_n_s_3" type="bus" route="route_n_s" begin="1800" end="2700" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- South origin -->
+    <flow id="flow_s_n_3" type="car" route="route_s_n" begin="1800" end="2700" probability="0.30" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_w_3" type="car" route="route_s_w" begin="1800" end="2700" probability="0.13" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_e_3" type="car" route="route_s_e" begin="1800" end="2700" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="bus_s_n_3" type="bus" route="route_s_n" begin="1800" end="2700" probability="0.02" departLane="best" departSpeed="max"/>
+    
+    <!-- East origin -->
+    <flow id="flow_e_w_3" type="car" route="route_e_w" begin="1800" end="2700" probability="0.30" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_s_3" type="car" route="route_e_s" begin="1800" end="2700" probability="0.13" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_n_3" type="car" route="route_e_n" begin="1800" end="2700" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="truck_e_w_3" type="truck" route="route_e_w" begin="1800" end="2700" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- West origin -->
+    <flow id="flow_w_e_3" type="car" route="route_w_e" begin="1800" end="2700" probability="0.30" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_n_3" type="car" route="route_w_n" begin="1800" end="2700" probability="0.13" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_s_3" type="car" route="route_w_s" begin="1800" end="2700" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="truck_w_e_3" type="truck" route="route_w_e" begin="1800" end="2700" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- Period 4: 2700-3600s (Declining traffic) - 0.25 veh/s/direction -->
+    <!-- North origin -->
+    <flow id="flow_n_s_4" type="car" route="route_n_s" begin="2700" end="3600" probability="0.15" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_e_4" type="car" route="route_n_e" begin="2700" end="3600" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="flow_n_w_4" type="car" route="route_n_w" begin="2700" end="3600" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- South origin -->
+    <flow id="flow_s_n_4" type="car" route="route_s_n" begin="2700" end="3600" probability="0.15" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_w_4" type="car" route="route_s_w" begin="2700" end="3600" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="flow_s_e_4" type="car" route="route_s_e" begin="2700" end="3600" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- East origin -->
+    <flow id="flow_e_w_4" type="car" route="route_e_w" begin="2700" end="3600" probability="0.15" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_s_4" type="car" route="route_e_s" begin="2700" end="3600" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="flow_e_n_4" type="car" route="route_e_n" begin="2700" end="3600" probability="0.03" departLane="best" departSpeed="max"/>
+    
+    <!-- West origin -->
+    <flow id="flow_w_e_4" type="car" route="route_w_e" begin="2700" end="3600" probability="0.15" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_n_4" type="car" route="route_w_n" begin="2700" end="3600" probability="0.07" departLane="best" departSpeed="max"/>
+    <flow id="flow_w_s_4" type="car" route="route_w_s" begin="2700" end="3600" probability="0.03" departLane="best" departSpeed="max"/>
+
+</routes>
